@@ -1,0 +1,6 @@
+# Keep local credentials and operating-system clutter out of this practice repo.
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
