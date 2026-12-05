@@ -56,7 +56,7 @@ const checks = [
     name: "Claude Code",
     run: () => { const r = ask("claude", ["--version"]); return { ok: r.ok, detail: r.ok ? firstLine(r.out) : r.out }; },
     fix: "Install Claude Code, then run: claude   (it asks you to sign in the first time)",
-    link: "https://docs.claude.com/en/docs/claude-code/setup",
+    link: "https://code.claude.com/docs/en/setup",
   },
 ];
 
