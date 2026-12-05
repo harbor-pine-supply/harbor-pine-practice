@@ -1,0 +1,6 @@
+{
+  "name": "harbor-pine-practice",
+  "private": true,
+  "type": "module",
+  "scripts": { "check-setup": "node scripts/check-setup.mjs" }
+}
