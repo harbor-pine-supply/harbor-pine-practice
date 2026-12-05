@@ -4,6 +4,9 @@ Your sandbox for the course's Try it pages: one folder per week. Harbor & Pine S
 
 You need two things: **VS Code** and **Claude Code**. Everything below happens in VS Code.
 
+## Which accounts
+Use a **personal GitHub account** for the course: Codespaces' free hours come with personal accounts, many companies switch Codespaces off, and it keeps your learning separate from your work. **Claude Code** can be on a personal plan, or your company's if its policy allows practice use.
+
 ## Start (about 10 minutes, once)
 
 **On your own computer (recommended).** In a terminal, in a folder of its own, away from your other work:
