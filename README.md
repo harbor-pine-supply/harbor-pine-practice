@@ -6,6 +6,8 @@
 
 Click **Create new codespace**. VS Code opens in your browser with everything installed, and its terminal is already in `week-01`. If VS Code asks whether you trust the authors, click **Trust Folder & Continue** (this is the course's own practice repo). Then type `claude`, sign in, and paste the first Try it.
 
+**Signing in:** if VS Code offers to open the website, click **Cancel**. Press `c` to copy Claude Code's own link, open it, click **Authorize**, then copy the code the page shows and paste it into the terminal. A "localhost" tab that won't load is normal in a codespace: close it and use that link.
+
 Use a **personal GitHub account**: Codespaces' free monthly hours cover the course.
 
 ---
