@@ -1,6 +1,10 @@
 # Harbor & Pine practice
 
-**In the browser (any computer):** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/harbor-pine-supply/harbor-pine-practice)
+**Recommended: in your browser, fully separate, nothing installed.**
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/harbor-pine-supply/harbor-pine-practice)
+
+**Prefer your own computer?** One line installs the standard tools (Git, Node.js, VS Code, Claude Code) like normal apps, only the ones you don't have, and keeps the practice files in a folder of their own.
 
 **Windows:** paste this in PowerShell
 ```powershell
