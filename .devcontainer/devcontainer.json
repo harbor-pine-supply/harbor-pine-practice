@@ -5,8 +5,11 @@
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/powershell:1": {}
   },
-  "postCreateCommand": "npm install -g @anthropic-ai/claude-code && (npm run check-setup || true)",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
   "customizations": {
+    "codespaces": {
+      "openFiles": ["week-01/README.md"]
+    },
     "vscode": {
       "extensions": ["anthropic.claude-code"]
     }
