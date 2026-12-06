@@ -39,7 +39,19 @@ FIXES:
 
 ${parts.join("\n\n")}`;
 
+// Before asking, check the reviewer can answer, and say how to fix it when it can't.
 const codex = process.env.CODEX_BIN || "codex";
+const stop = (lines) => { console.error(lines.join("\n")); process.exit(1); };
+if (run(codex, ["--version"]).error) stop([
+  "No reviewer: Codex isn't installed here.",
+  "Fix: npm install -g @openai/codex",
+  "No Codex plan? A second Claude Code session in plan mode can play the reviewer (see the repo's README).",
+]);
+if (run(codex, ["login", "status"]).status !== 0) stop([
+  "No reviewer: Codex isn't signed in.",
+  "Fix: codex login --device-auth, approve the code in your work browser, then run this again.",
+]);
 const r = spawnSync(codex, ["exec", "--sandbox", "read-only", "--color", "never", "-"], { input: prompt, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
-if (r.status !== 0) { console.error(r.stderr || "codex exec failed"); process.exit(1); }
+// codex exec echoes the whole prompt before any error, so show only the last lines.
+if (r.status !== 0) stop([(r.stderr || "").trim().split("\n").slice(-6).join("\n") || "codex exec failed"]);
 process.stdout.write(r.stdout.trim() + "\n");
