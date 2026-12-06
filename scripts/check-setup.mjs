@@ -58,8 +58,23 @@ for (const c of checks) {
   if (r.ok) console.log(`${green("✔")} ${c.name} ${dim(r.detail ?? "")}`);
   else { failed++; console.log(`${red("✖")} ${c.name} ${dim(r.detail ?? "")}\n    Fix: ${c.fix}\n    How: ${c.link}`); }
 }
-// Optional, not needed to start: the GitHub CLI, for lessons that open a pull request from the terminal.
+// Who you appear as: each line names the identity, so you can check it's the one you expect before your first commit
+// or push. A commit email that isn't set is a red line (Git refuses to commit without one); any address that is set
+// passes, with a note when it isn't your private noreply address.
+// The commit email Git will put in every commit, and the settings file it comes from (a codespace sets your GitHub
+// noreply address in /etc/gitconfig; a user.email in the repo's .git/config wins over it).
+const email = ask("git", ["config", "--show-origin", "user.email"]);
+// Git prints "<origin><TAB><value>", for example "file:/etc/gitconfig	123+name@users.noreply.github.com".
+const line = email.ok ? firstLine(email.out) : "";
+const tab = line.indexOf("\t");
+const origin = tab < 0 ? "" : line.slice(0, tab), address = tab < 0 ? "" : line.slice(tab + 1).trim();
+if (!email.ok || !address) { failed++; console.log(`${red("✖")} Commit email ${dim("not set: Git will refuse to commit.")}\n    Fix: git config --global user.email <your noreply address>\n    How: GitHub's Settings, Emails shows it: https://github.com/settings/emails`); }
+else if (/@users\.noreply\.github\.com$/i.test(address)) console.log(`${green("✔")} Commit email ${dim(`your GitHub noreply address (${origin.replace(/^file:/, "")})`)}`);
+else console.log(`${dim("○")} Commit email ${dim(`${address}, from ${origin.replace(/^file:/, "")}: every commit you push shows it. To use your private noreply address:`)}\n    ${/\.git[\\/]config$/.test(origin) ? "git config --unset user.email" : "git config --global user.email <your noreply address>"}   (GitHub's Settings, Emails shows it)`);
+// Optional, not needed to start: the GitHub CLI, for lessons that open a pull request from the terminal. Signed in, it
+// names the account, so a pull request is opened as the one you expect.
 const gh = ask("gh", ["auth", "status"]);
-console.log(`${dim("○")} GitHub CLI ${dim(gh.ok ? "signed in (optional)" : "optional: only for lessons that open a pull request; then run gh auth login")}`);
+const login = gh.ok ? firstLine(ask("gh", ["api", "user", "--jq", ".login"]).out) : "";
+console.log(`${dim("○")} GitHub CLI ${dim(gh.ok ? `signed in${login ? ` as ${login}` : ""} (optional)` : "optional: only for lessons that open a pull request; then run gh auth login")}`);
 console.log(failed ? `\n${red(failed + " to fix")}, then run npm run check-setup again.` : `\n${green("All set.")} Next: type claude to sign in, then paste the first Try it.`);
 process.exitCode = failed ? 1 : 0;
