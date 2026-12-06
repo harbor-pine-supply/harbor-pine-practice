@@ -60,12 +60,13 @@ jobs:
           if ($fail) { $fail | ForEach-Object { "FAIL: $_" }; exit 1 }
           "PASS: Git and Node.js skipped; VS Code and Claude Code installed; cloned to C:\Learning"
 
-      - name: The repo's own setup check passes
+      - name: The setup check passes on the installed machine
         shell: powershell
         working-directory: C:\Learning\harbor-pine-practice
         run: |
           $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
-          node scripts/check-setup.mjs
+          # This branch's check (the clone in C:\Learning comes from main, which may not have it yet).
+          node "$env:GITHUB_WORKSPACE\scripts\check-setup.mjs"
 
       - name: Second run installs nothing
         shell: powershell
