@@ -26,7 +26,7 @@ git restore week-01
 ```bash
 npm run check-setup
 ```
-Run it from the repo's top folder. One line per tool: a green tick, or a red cross with a one-line fix and a link. It only asks each tool for its version; it changes nothing.
+Run it from the repo's top folder. One line per tool: a green tick, or a red cross with a one-line fix and a link. Then two lines name who you appear as: the email your commits carry (and the settings file it comes from), and, if you've signed in to the GitHub CLI, its account. It only reads; it changes nothing.
 
 ## Questions
 - **My company blocks Codespaces.** Use your personal GitHub account.
