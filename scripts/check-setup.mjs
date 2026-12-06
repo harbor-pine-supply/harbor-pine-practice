@@ -40,19 +40,6 @@ const checks = [
     link: "https://git-scm.com/downloads",
   },
   {
-    name: "GitHub CLI (gh)",
-    run: () => { const r = ask("gh", ["--version"]); return { ok: r.ok, detail: r.ok ? firstLine(r.out) : r.out }; },
-    fix: "Install the GitHub CLI, then open a new terminal.",
-    link: "https://cli.github.com/",
-  },
-  {
-    name: "GitHub CLI signed in",
-    needs: "GitHub CLI (gh)",
-    run: () => { const r = ask("gh", ["auth", "status"]); return { ok: r.ok, detail: r.ok ? "signed in" : "not signed in" }; },
-    fix: "Run: gh auth login   (choose GitHub.com, then sign in with the browser)",
-    link: "https://cli.github.com/manual/gh_auth_login",
-  },
-  {
     name: "Claude Code",
     run: () => { const r = ask("claude", ["--version"]); return { ok: r.ok, detail: r.ok ? firstLine(r.out) : r.out }; },
     fix: "Install Claude Code, then run: claude   (it asks you to sign in the first time)",
@@ -71,5 +58,8 @@ for (const c of checks) {
   if (r.ok) console.log(`${green("✔")} ${c.name} ${dim(r.detail ?? "")}`);
   else { failed++; console.log(`${red("✖")} ${c.name} ${dim(r.detail ?? "")}\n    Fix: ${c.fix}\n    How: ${c.link}`); }
 }
-console.log(failed ? `\n${red(failed + " to fix")}, then run npm run check-setup again.` : `\n${green("All set.")} Next: cd week-01, then paste the first Try it.`);
+// Optional, not needed to start: the GitHub CLI, for lessons that open a pull request from the terminal.
+const gh = ask("gh", ["auth", "status"]);
+console.log(`${dim("○")} GitHub CLI ${dim(gh.ok ? "signed in (optional)" : "optional: only for lessons that open a pull request; then run gh auth login")}`);
+console.log(failed ? `\n${red(failed + " to fix")}, then run npm run check-setup again.` : `\n${green("All set.")} Next: type claude to sign in, then paste the first Try it.`);
 process.exitCode = failed ? 1 : 0;
